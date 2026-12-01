@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b3c">
+<title>IPA Challenge — Sistem Ekskresi</title>
+<style>
+:root{
+  --navy:#101b3c;--navy2:#192957;--blue:#526df4;--cyan:#55d6e8;
+  --mint:#42d6a4;--gold:#ffc857;--pink:#ff729f;--ink:#18213b;
+  --muted:#71809f;--paper:#f5f7ff;--white:#fff;--line:#e4e9f5;
+  --shadow:0 18px 55px rgba(20,35,82,.13);--radius:24px
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 4%,#e4f8ff 0,transparent 26%),radial-gradient(circle at 92% 12%,#eeeaff 0,transparent 28%),var(--paper)}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #86ddeb;outline-offset:3px}
+.app{width:min(1040px,calc(100% - 32px));margin:0 auto;padding:28px 0 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.04em;color:var(--navy)}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),#8b6bff);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 8px 20px #526df44d}
+.top-tag{font-size:12px;font-weight:800;color:#52618a;background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:999px}
+.screen{display:none;animation:rise .35s ease both}.screen.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.hero{position:relative;overflow:hidden;border-radius:32px;background:linear-gradient(125deg,#101b3c 0%,#202f69 62%,#3548a0 100%);color:#fff;padding:clamp(25px,5vw,54px);box-shadow:var(--shadow)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero:before{width:320px;height:320px;right:-100px;top:-150px;background:#ffffff0c;border:1px solid #ffffff18}
+.hero:after{width:220px;height:220px;right:100px;bottom:-165px;background:#55d6e81c}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#ffffff17;border:1px solid #ffffff26;padding:8px 12px;border-radius:999px;color:#bfefff;font-size:11px;font-weight:900;letter-spacing:.12em}
+h1{font-size:clamp(38px,7vw,68px);line-height:.98;letter-spacing:-.055em;margin:20px 0 12px}
+h1 span{display:block;color:var(--cyan)}
+.hero p{max-width:530px;color:#d9e2ff;line-height:1.7;margin:0 0 24px}
+.hero-art{min-height:250px;display:grid;place-items:center;position:relative}
+.organ-orbit{width:min(100%,290px);aspect-ratio:1;border-radius:50%;border:1px solid #ffffff2b;background:radial-gradient(circle,#ffffff12 0 42%,transparent 43%),#ffffff08;display:grid;place-items:center;position:relative}
+.kidney{font-size:clamp(85px,13vw,140px);filter:drop-shadow(0 15px 20px #0005);transform:rotate(-8deg)}
+.orbit-label{position:absolute;background:#ffffff18;border:1px solid #ffffff32;color:white;padding:8px 11px;border-radius:12px;font-size:11px;font-weight:800;backdrop-filter:blur(8px)}
+.orbit-label.one{top:12%;right:-3%}.orbit-label.two{bottom:13%;left:-5%}.orbit-label.three{bottom:0;right:8%}
+.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,4vw,32px);box-shadow:var(--shadow);margin-top:20px}
+.panel h2{margin:0 0 8px;font-size:23px;letter-spacing:-.03em}
+.sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.field label{display:block;font-size:12px;font-weight:850;color:#53617f;margin:0 0 8px}
+.field input{width:100%;border:1px solid #dce3f1;border-radius:14px;padding:14px 15px;background:#fbfcff;color:var(--ink)}
+.btn{border:0;border-radius:14px;padding:14px 20px;font-weight:900;transition:transform .15s,filter .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:linear-gradient(110deg,var(--blue),#795df0);color:white;box-shadow:0 10px 22px #526df43b}
+.btn-dark{background:var(--navy);color:white}
+.btn-light{background:#edf1ff;color:#4357c6}
+.btn-mint{background:linear-gradient(110deg,#27bd91,#49d8b2);color:#083e37}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.full{width:100%}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.round-mini{border:1px solid var(--line);border-radius:17px;padding:15px;background:#fcfdff}
+.round-mini .num{font-size:11px;font-weight:950;color:var(--blue);letter-spacing:.1em}
+.round-mini strong{display:block;margin:7px 0 4px;font-size:14px}
+.round-mini small{color:var(--muted);line-height:1.45}
+.score-rule{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding:14px 16px;background:#f1f4ff;border-radius:15px;font-size:13px;color:#48577e}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:15px;flex-wrap:wrap}
+.round-chip{display:inline-flex;align-items:center;gap:8px;background:#eaf0ff;color:#455bd0;padding:9px 13px;border-radius:999px;font-size:12px;font-weight:950;letter-spacing:.04em}
+.score-pill{background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:999px;font-weight:900;font-size:13px}
+.progress-wrap{height:9px;background:#e9edf7;border-radius:99px;overflow:hidden;margin:14px 0 22px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px;transition:width .35s}
+.question-card{background:white;border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,36px);box-shadow:var(--shadow)}
+.question-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:850;letter-spacing:.05em}
+.question-card h2{font-size:clamp(21px,3.4vw,30px);line-height:1.28;letter-spacing:-.035em;margin:22px 0 25px}
+.question-text{font-size:clamp(17px,2.5vw,21px);line-height:1.65;font-weight:650;color:#273453;margin:24px 0}
+.answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.answer-btn{border:2px solid var(--line);background:#fbfcff;border-radius:18px;padding:21px 16px;font-size:17px;font-weight:950;color:#33415f;transition:.18s}
+.answer-btn:hover{border-color:#9daaf9;background:#f4f5ff;transform:translateY(-2px)}
+.answer-btn.true{color:#148761}.answer-btn.false{color:#d14d73}
+.answer-btn.selected{border-color:var(--blue);background:#eef0ff;box-shadow:0 0 0 3px #526df41a}
+.answer-btn:disabled{cursor:default;transform:none}
+.input-answer{width:100%;padding:17px;border:2px solid #e1e7f3;border-radius:16px;font-size:17px;background:#fbfcff}
+.feedback{display:none;margin-top:18px;padding:14px 16px;border-radius:15px;font-size:14px;line-height:1.55;font-weight:700}
+.feedback.show{display:block;animation:rise .2s ease}
+.feedback.good{background:#e8faf3;color:#147a59;border:1px solid #bcebd9}
+.feedback.bad{background:#fff0f3;color:#a83c5d;border:1px solid #ffd0dc}
+.action-row{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.action-row .btn{min-width:150px}
+.case-box{background:linear-gradient(135deg,#f0f2ff,#f2fbff);border:1px solid #dfe6ff;border-radius:18px;padding:18px 20px;color:#354365;line-height:1.7}
+.case-box strong{color:#4458ca}
+textarea{width:100%;min-height:155px;resize:vertical;border:2px solid #e1e7f3;border-radius:16px;padding:16px;background:#fbfcff;line-height:1.6;color:var(--ink)}
+textarea:focus,.input-answer:focus{border-color:#7889f5;outline:none;box-shadow:0 0 0 4px #526df414}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+.center{text-align:center}
+.big-icon{font-size:54px;margin-bottom:10px}
+.result-hero{background:linear-gradient(130deg,#101b3c,#293d85);color:white;border-radius:27px;padding:30px;text-align:center;box-shadow:var(--shadow)}
+.result-hero h2{font-size:clamp(27px,5vw,42px);margin:8px 0}
+.total-number{font-size:clamp(48px,9vw,72px);font-weight:1000;letter-spacing:-.06em;color:var(--cyan);line-height:1.1}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.result-stat{background:#f7f8ff;border:1px solid var(--line);border-radius:17px;padding:17px}
+.result-stat span{display:block;color:var(--muted);font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.06em}
+.result-stat strong{display:block;font-size:24px;margin-top:6px}
+.teacher-panel{border:1px dashed #9aa8d5;background:#fafbff;border-radius:18px;padding:20px;margin-top:20px}
+.teacher-panel h3{margin:0 0 7px}
+.teacher-scores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.teacher-scores input{width:100%;padding:12px;border:1px solid #dce3f1;border-radius:12px}
+.responses{margin-top:15px}
+.response-item{padding:14px 0;border-bottom:1px solid var(--line)}
+.response-item:last-child{border-bottom:0}
+.response-item strong{display:block;margin-bottom:6px;font-size:13px}
+.response-item p{margin:0;color:#4d5b79;white-space:pre-wrap;line-height:1.6;font-size:14px}
+.category{display:inline-block;padding:9px 15px;border-radius:999px;background:#ffffff1b;border:1px solid #ffffff30;color:#ffe08a;font-weight:950;margin-top:12px}
+.note{font-size:12px;color:var(--muted);line-height:1.55}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#101b3c;color:white;padding:12px 18px;border-radius:99px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:10}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.confetti i{position:absolute;top:-15px;width:9px;height:14px;border-radius:3px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+footer{text-align:center;color:#8b96b1;font-size:11px;margin-top:25px}
+@media(max-width:700px){
+ .hero-grid{grid-template-columns:1fr}.hero-art{min-height:190px;order:-1}.organ-orbit{width:190px}
+ .hero{padding:25px}.form-grid,.how-grid{grid-template-columns:1fr}.result-grid{grid-template-columns:1fr 1fr}
+ .action-row{flex-direction:column-reverse}.action-row .btn{width:100%}.teacher-scores{grid-template-columns:1fr}
+}
+@media print{
+ body{background:white}.app{width:100%;padding:0}.topbar,.no-print,footer{display:none!important}
+ .screen{display:none!important}#resultScreen{display:block!important}
+ .panel,.result-hero{box-shadow:none;break-inside:avoid}
+ .teacher-panel{display:none}.responses{break-inside:auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">✦</div><span>SCIENCE&nbsp; QUEST</span></div>
+    <div class="top-tag">IPA • KELAS VIII</div>
+  </header>
+
+  <main>
+    <section id="startScreen" class="screen active">
+      <div class="hero">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">✦ SCIENCE GAME • 3 ROUNDS</div>
+            <h1>IPA <span>CHALLENGE</span></h1>
+            <p>Uji pengetahuanmu, pecahkan tantangan, dan buktikan bahwa kamu menguasai sistem ekskresi manusia!</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <span class="top-tag" style="background:#ffffff16;color:#dce8ff;border-color:#ffffff2b">12 TANTANGAN</span>
+              <span class="top-tag" style="background:#ffffff16;color:#dce8ff;border-color:#ffffff2b">1.000 POIN</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="organ-orbit">
+              <div class="kidney">🫘</div>
+              <span class="orbit-label one">GINJAL</span>
+              <span class="orbit-label two">NEFRON</span>
+              <span class="orbit-label three">URINE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Siap menerima tantangan?</h2>
+        <p class="sub">Masukkan identitasmu sebelum memulai permainan.</p>
+        <div class="form-grid">
+          <div class="field"><label for="studentName">NAMA LENGKAP</label><input id="studentName" maxlength="70" placeholder="Tuliskan nama lengkapmu"></div>
+          <div class="field"><label for="studentClass">KELAS</label><input id="studentClass" maxlength="20" placeholder="Contoh: VIII-A"></div>
+        </div>
+        <button class="btn btn-primary full" id="startBtn">MULAI TANTANGAN&nbsp; →</button>
+        <div class="how-grid">
+          <div class="round-mini"><div class="num">BABAK 01</div><strong>Benar atau Salah</strong><small>5 soal mudah. Minimal 3 jawaban benar untuk lolos.</small></div>
+          <div class="round-mini"><div class="num">BABAK 02</div><strong>Isian Singkat</strong><small>5 soal istilah dan proses pada sistem ekskresi.</small></div>
+          <div class="round-mini"><div class="num">BABAK 03</div><strong>Final Boss</strong><small>2 soal analisis yang membutuhkan penjelasan.</small></div>
+        </div>
+        <div class="score-rule"><span>🏅 Total maksimal: <b>1.000 poin</b></span><span>💡 Tidak ada pengurangan poin</span></div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div class="game-head">
+        <div class="round-chip" id="roundLabel">BABAK 1 • BENAR ATAU SALAH</div>
+        <div class="score-pill">⭐ SKOR: <span id="liveScore">0</span></div>
+      </div>
+      <div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
+      <div class="question-card">
+        <div class="question-meta"><span id="questionCounter">SOAL 1 DARI 5</span><span id="questionPoints">50 POIN</span></div>
+        <div id="questionContent"></div>
+        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        <div class="action-row">
+          <button class="btn btn-light" id="exitBtn">← Keluar</button>
+          <button class="btn btn-primary" id="nextBtn" disabled>SOAL BERIKUTNYA →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="interstitialScreen" class="screen">
+      <div class="panel center" style="padding:clamp(28px,6vw,58px)">
+        <div class="big-icon" id="interstitialIcon">🎉</div>
+        <div class="eyebrow" style="background:#edf0ff;color:#5264ce;border:0" id="interstitialEyebrow">BABAK SELESAI</div>
+        <h2 id="interstitialTitle" style="font-size:clamp(28px,5vw,42px);margin-top:17px">Kamu berhasil!</h2>
+        <p class="sub" id="interstitialText"></p>
+        <div class="result-stat" style="max-width:260px;margin:22px auto">
+          <span>POIN BABAK INI</span><strong id="interstitialScore">0 / 250</strong>
+        </div>
+        <button class="btn btn-primary" id="continueBtn">LANJUTKAN →</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div style="font-size:38px">🏆</div>
+        <div class="eyebrow">CHALLENGE COMPLETED</div>
+        <h2>Perjalanan tantangan selesai!</h2>
+        <div class="total-number" id="totalScore">500</div>
+        <div style="color:#cbd8ff;font-weight:800">TOTAL POIN SEMENTARA / 1.000</div>
+        <div class="category" id="categoryLabel">Penjelajah IPA</div>
+        <p id="congratsText" style="color:#dce5ff;line-height:1.6;margin:15px 0 0"></p>
+      </div>
+      <div class="panel">
+        <h2>Rekap permainan</h2>
+        <p class="sub" id="resultIdentity"></p>
+        <div class="result-grid">
+          <div class="result-stat"><span>Babak 1</span><strong id="resultR1">0/250</strong></div>
+          <div class="result-stat"><span>Babak 2</span><strong id="resultR2">0/250</strong></div>
+          <div class="result-stat"><span>Babak 3</span><strong id="resultR3">Belum dinilai</strong></div>
+        </div>
+        <div class="teacher-panel no-print">
+          <h3>📝 Penilaian guru — Babak 3</h3>
+          <p class="note">Jawaban uraian tidak dinilai otomatis. Guru dapat memeriksa jawaban murid, lalu memasukkan skor setiap soal (0–250). Setelah skor diisi, total dan kategori akan diperbarui.</p>
+          <div class="teacher-scores">
+            <div class="field"><label for="hotsScore1">SKOR SOAL HOTS 1 (0–250)</label><input type="number" id="hotsScore1" min="0" max="250" step="1" placeholder="Belum dinilai"></div>
+            <div class="field"><label for="hotsScore2">SKOR SOAL HOTS 2 (0–250)</label><input type="number" id="hotsScore2" min="0" max="250" step="1" placeholder="Belum dinilai"></div>
+          </div>
+          <button class="btn btn-mint full" id="applyTeacherScore" style="margin-top:13px">SIMPAN NILAI HOTS</button>
+        </div>
+        <div class="responses">
+          <h3>Jawaban analisis murid</h3>
+          <div class="response-item"><strong>Soal HOTS 1 — Mengapa urine menjadi lebih pekat?</strong><p id="answerHots1"></p></div>
+          <div class="response-item"><strong>Soal HOTS 2 — Mengapa glukosa ditemukan dalam urine?</strong><p id="answerHots2"></p></div>
+        </div>
+        <div class="action-row no-print">
+          <button class="btn btn-light" id="restartBtn">ULANGI GAME</button>
+          <button class="btn btn-primary" id="printBtn">CETAK / SIMPAN PDF ⤓</button>
+        </div>
+        <p class="note no-print" style="margin-top:13px">Untuk menyimpan PDF, pilih tombol cetak lalu pilih “Save as PDF” pada pilihan printer di browser. Data permainan tersimpan pada browser/perangkat ini, belum dikirim ke guru atau Google Sheets.</p>
+      </div>
+    </section>
+
+    <section id="failedScreen" class="screen">
+      <div class="panel center" style="padding:clamp(28px,6vw,58px)">
+        <div class="big-icon">💪</div>
+        <div class="eyebrow" style="background:#fff0f3;color:#c34e70;border:0">TANTANGAN BABAK 1</div>
+        <h2 style="font-size:clamp(28px,5vw,40px);margin-top:17px">Belum berhasil membuka Babak 2</h2>
+        <p class="sub" id="failedText"></p>
+        <div class="result-stat" style="max-width:260px;margin:22px auto"><span>SKOR BABAK 1</span><strong id="failedScore">0 / 250</strong></div>
+        <p class="sub">Kamu dapat mencoba kembali dari awal. Pelajari lagi materi sistem ekskresi dan jangan menyerah!</p>
+        <button class="btn btn-primary" id="retryBtn" style="margin-top:20px">COBA LAGI</button>
+      </div>
+    </section>
+  </main>
+  <footer>IPA CHALLENGE • SISTEM EKSKRESI MANUSIA • MEDIA PEMBELAJARAN</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   DATA SOAL — Guru dapat mengedit bagian ini dengan mudah.
+   ========================================================= */
+const QUESTIONS = {
+  round1: [
+    { text:"Ginjal merupakan organ utama sistem ekskresi yang berfungsi menyaring darah dan membuang zat sisa metabolisme.", answer:true, explanation:"Benar. Ginjal menyaring darah dan membantu membuang zat sisa metabolisme melalui urine." },
+    { text:"Paru-paru hanya berfungsi mengambil oksigen dan tidak berperan dalam proses ekskresi.", answer:false, explanation:"Salah. Paru-paru juga mengeluarkan karbon dioksida dan uap air sebagai zat sisa metabolisme." },
+    { text:"Kulit mengeluarkan keringat yang mengandung air, garam mineral, dan sedikit urea.", answer:true, explanation:"Benar. Keringat terutama mengandung air dan garam mineral, serta sedikit urea." },
+    { text:"Urine yang terbentuk di ginjal dialirkan menuju kandung kemih melalui uretra.", answer:false, explanation:"Salah. Urine mengalir dari ginjal menuju kandung kemih melalui ureter. Uretra membawa urine keluar tubuh." },
+    { text:"Hati berperan mengubah amonia yang bersifat racun menjadi urea.", answer:true, explanation:"Benar. Hati mengubah amonia menjadi urea yang kemudian dibawa darah ke ginjal untuk dikeluarkan." }
+  ],
+  round2: [
+    { text:"Proses penyaringan darah pertama kali dalam pembentukan urine berlangsung di bagian nefron yang disebut ....", answers:["glomerulus"], explanation:"Glomerulus merupakan anyaman kapiler tempat terjadinya filtrasi atau penyaringan darah." },
+    { text:"Saluran yang membawa urine dari ginjal menuju kandung kemih disebut ....", answers:["ureter"], explanation:"Ureter mengalirkan urine dari ginjal menuju kandung kemih." },
+    { text:"Selain air, salah satu zat yang terkandung dalam keringat dan membantu menjaga keseimbangan elektrolit tubuh adalah ....", answers:["garam mineral","mineral","garam"], explanation:"Keringat mengandung garam mineral, terutama natrium klorida." },
+    { text:"Proses penyerapan kembali zat-zat yang masih berguna bagi tubuh dari urine primer disebut ....", answers:["reabsorpsi","reabsorbsi","penyerapan kembali"], explanation:"Reabsorpsi mengembalikan zat yang masih diperlukan tubuh dari filtrat ke dalam darah." },
+    { text:"Hormon yang membantu mengatur keseimbangan air dengan meningkatkan penyerapan kembali air di ginjal disebut hormon ....", answers:["adh","antidiuretik","hormon adh","hormon antidiuretik"], explanation:"ADH (hormon antidiuretik) meningkatkan reabsorpsi air di ginjal sehingga membantu mengurangi volume urine." }
+  ],
+  round3: [
+    {
+      title:"Soal Analisis 1 — Mengapa Urine Menjadi Lebih Pekat?",
+      case:"Rani mengikuti kegiatan olahraga selama kurang lebih dua jam. Selama kegiatan tersebut, ia banyak berkeringat dan hanya sedikit minum air. Beberapa jam kemudian, Rani menyadari bahwa jumlah urinenya lebih sedikit dan warnanya lebih pekat dibandingkan biasanya.",
+      prompt:"Analisislah mengapa kondisi tersebut dapat terjadi! Jelaskan hubungan antara pengeluaran keringat, hormon ADH, dan proses reabsorpsi air di ginjal.",
+      rubric:["Tubuh kehilangan banyak air melalui keringat.","Tubuh mempertahankan air; sekresi ADH meningkat.","Reabsorpsi air di ginjal meningkat.","Volume urine berkurang dan urine menjadi lebih pekat."]
+    },
+    {
+      title:"Soal Analisis 2 — Mengapa Glukosa Ditemukan dalam Urine?",
+      case:"Seorang pasien menjalani pemeriksaan urine. Hasil pemeriksaan menunjukkan adanya kandungan glukosa dalam urine. Padahal, pada kondisi normal, glukosa yang telah tersaring di ginjal akan diserap kembali sehingga hampir tidak ditemukan dalam urine akhir.",
+      prompt:"Analisislah bagaimana glukosa dapat ditemukan dalam urine! Hubungkan jawabanmu dengan proses filtrasi dan reabsorpsi pada nefron serta kemungkinan kaitannya dengan kadar gula darah yang tinggi.",
+      rubric:["Glukosa dapat melewati filtrasi di glomerulus.","Dalam kondisi normal, glukosa direabsorpsi terutama di tubulus proksimal.","Kadar glukosa darah yang sangat tinggi dapat melampaui kapasitas reabsorpsi ginjal.","Sebagian glukosa akhirnya keluar bersama urine; kondisi ini dapat berkaitan dengan diabetes melitus."]
+    }
+  ]
+};
+
+/* =========================================================
+   STATE DAN FUNGSI GAME
+   ========================================================= */
+const $ = id => document.getElementById(id);
+let state = freshState();
+function freshState(){
+  return {name:"",studentClass:"",round:1,index:0,score1:0,score2:0,answers1:[],answers2:[],hots:["",""],hotsScores:[null,null],round1Passed:false};
+}
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function toast(message){
+  const el=$("toast");el.textContent=message;el.classList.add("show");
+  clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2300);
+}
+function getObjectiveScore(){return state.score1+state.score2}
+function getHotsScore(){return state.hotsScores.every(v=>Number.isInteger(v))?state.hotsScores[0]+state.hotsScores[1]:null}
+function getTotal(){return getObjectiveScore()+(getHotsScore()??0)}
+function category(score){
+  if(score>=850)return ["Master Ekskresi","Luar biasa! Pemahaman dan analisismu tentang sistem ekskresi sangat baik."];
+  if(score>=700)return ["Ahli Ekskresi","Hebat! Kamu sudah menguasai banyak konsep penting sistem ekskresi."];
+  if(score>=550)return ["Penjelajah IPA","Bagus! Terus perdalam pemahamanmu dan latih kemampuan analisismu."];
+  return ["Pejuang IPA","Terus belajar dan berlatih. Setiap tantangan adalah kesempatan untuk berkembang."];
+}
+function startGame(){
+  const name=$("studentName").value.trim(), cls=$("studentClass").value.trim();
+  if(!name||!cls){toast("Lengkapi nama dan kelas terlebih dahulu.");return}
+  state=freshState();state.name=name;state.studentClass=cls;
+  renderQuestion();showScreen("gameScreen");
+}
+function renderQuestion(){
+  const feedback=$("feedback");feedback.className="feedback";feedback.textContent="";
+  $("nextBtn").disabled=true;
+  let total,index,title,points;
+  if(state.round===1){total=5;index=state.index;title="BABAK 1 • BENAR ATAU SALAH";points=50}
+  else if(state.round===2){total=5;index=state.index;title="BABAK 2 • ISIAN SINGKAT";points=50}
+  else{total=2;index=state.index;title="BABAK 3 • FINAL BOSS";points=250}
+  $("roundLabel").textContent=title;
+  $("questionCounter").textContent=`SOAL ${index+1} DARI ${total}`;
+  $("questionPoints").textContent=`${points} POIN`;
+  $("progressBar").style.width=`${((index+1)/total)*100}%`;
+  $("liveScore").textContent=getObjectiveScore();
+  const host=$("questionContent");host.innerHTML="";
+  if(state.round===1){
+    const q=QUESTIONS.round1[index];
+    host.innerHTML=`<div class="question-text">${q.text}</div>
+      <div class="answer-grid">
+       <button class="answer-btn true" data-answer="true">✓ &nbsp; BENAR</button>
+       <button class="answer-btn false" data-answer="false">✕ &nbsp; SALAH</button>
+      </div>`;
+    host.querySelectorAll(".answer-btn").forEach(btn=>btn.addEventListener("click",()=>answerTrueFalse(btn,q)));
+  }else if(state.round===2){
+    const q=QUESTIONS.round2[index];
+    host.innerHTML=`<div class="question-text">${q.text}</div>
+      <input class="input-answer" id="shortAnswer" type="text" maxlength="100" autocomplete="off" placeholder="Ketik jawabanmu di sini...">
+      <div class="hint">Periksa kembali ejaan jawaban sebelum mengirim.</div>
+      <div style="margin-top:16px"><button class="btn btn-primary" id="submitShort">KIRIM JAWABAN</button></div>`;
+    $("submitShort").addEventListener("click",()=>answerShort(q));
+    $("shortAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")answerShort(q)});
+    setTimeout(()=>$("shortAnswer")?.focus(),100);
+  }else{
+    const q=QUESTIONS.round3[index];
+    host.innerHTML=`<h2>${q.title}</h2>
+      <div class="case-box"><strong>BACA KASUS BERIKUT</strong><br>${q.case}</div>
+      <div class="question-text" style="font-size:17px;margin:19px 0 12px">${q.prompt}</div>
+      <textarea id="hotsAnswer" maxlength="3000" placeholder="Tuliskan hasil analisismu dengan jelas..."></textarea>
+      <div class="hint">Minimal 10 karakter. Jawaban akan disimpan untuk diperiksa dan dinilai oleh guru.</div>
+      <div style="margin-top:16px"><button class="btn btn-primary" id="submitHots">SIMPAN JAWABAN</button></div>`;
+    $("hotsAnswer").value=state.hots[index]||"";
+    $("submitHots").addEventListener("click",()=>answerHots());
+  }
+  $("nextBtn").textContent=state.index===(total-1)?"SELESAI BABAK →":"SOAL BERIKUTNYA →";
+}
+function showFeedback(correct,message){
+  const el=$("feedback");el.className="feedback show "+(correct?"good":"bad");
+  el.textContent=(correct?"✓ BENAR! ":"✕ BELUM TEPAT. ")+message;
+}
+function answerTrueFalse(btn,q){
+  if(state.answers1[state.index]!==undefined)return;
+  const chosen=btn.dataset.answer==="true";
+  const correct=chosen===q.answer;
+  state.answers1[state.index]=chosen;
+  if(correct)state.score1+=50;
+  document.querySelectorAll(".answer-btn").forEach(b=>{b.disabled=true;if((b.dataset.answer==="true")===q.answer)b.classList.add("selected")});
+  showFeedback(correct,q.explanation);$("liveScore").textContent=getObjectiveScore();$("nextBtn").disabled=false;
+}
+function normalize(s){return s.toLocaleLowerCase("id-ID").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,!?;:]/g,"").replace(/\s+/g," ").trim()}
+function answerShort(q){
+  if(state.answers2[state.index]!==undefined)return;
+  const value=$("shortAnswer").value.trim();
+  if(!value){toast("Tuliskan jawaban terlebih dahulu.");return}
+  const norm=normalize(value);
+  const correct=q.answers.some(a=>normalize(a)===norm);
+  state.answers2[state.index]=value;
+  if(correct)state.score2+=50;
+  $("shortAnswer").disabled=true;$("submitShort").disabled=true;
+  showFeedback(correct,q.explanation);$("liveScore").textContent=getObjectiveScore();$("nextBtn").disabled=false;
+}
+function answerHots(){
+  const value=$("hotsAnswer").value.trim();
+  if(value.length<10){toast("Jawaban perlu dilengkapi terlebih dahulu.");return}
+  state.hots[state.index]=value;
+  $("hotsAnswer").disabled=true;$("submitHots").disabled=true;
+  showFeedback(true,"Jawaban berhasil disimpan. Guru akan memeriksa jawaban dan memberikan skor berdasarkan rubrik.");
+  $("nextBtn").disabled=false;
+}
+function nextQuestion(){
+  const total=state.round===3?2:5;
+  if(state.round===1&&state.answers1[state.index]===undefined)return;
+  if(state.round===2&&state.answers2[state.index]===undefined)return;
+  if(state.round===3&&!state.hots[state.index])return;
+  if(state.index<total-1){state.index++;renderQuestion();return}
+  finishRound();
+}
+function finishRound(){
+  if(state.round===1){
+    const correct=state.answers1.filter((v,i)=>v===QUESTIONS.round1[i].answer).length;
+    if(correct<3){
+      $("failedText").textContent=`Kamu menjawab benar ${correct} dari 5 soal. Kamu membutuhkan minimal 3 jawaban benar untuk melanjutkan.`;
+      $("failedScore").textContent=`${state.score1} / 250`;showScreen("failedScreen");return;
+    }
+    state.round1Passed=true;
+    showInterstitial("🎉","BABAK 1 BERHASIL DILEWATI!",`Kamu menjawab benar ${correct} dari 5 soal. Babak 2 sekarang terbuka.`,state.score1,"250");
+  }else if(state.round===2){
+    showInterstitial("🔓","BABAK 2 SELESAI!",`Kamu memperoleh ${state.score2} dari 250 poin. Saatnya menghadapi tantangan analisis di Final Boss.`,state.score2,"250");
+  }else{
+    renderResults();showScreen("resultScreen");celebrate();
+  }
+}
+function showInterstitial(icon,title,text,score,max){
+  $("interstitialIcon").textContent=icon;$("interstitialTitle").textContent=title;$("interstitialText").textContent=text;$("interstitialScore").textContent=`${score} / ${max}`;
+  $("interstitialEyebrow").textContent=`BABAK ${state.round} SELESAI`;
+  $("continueBtn").textContent=state.round===2?"HADAPI FINAL BOSS →":"LANJUT KE BABAK 2 →";
+  showScreen("interstitialScreen");celebrate();
+}
+function continueGame(){
+  state.round++;state.index=0;renderQuestion();showScreen("gameScreen");
+}
+function renderResults(){
+  const hs=getHotsScore(),total=getTotal(),[cat,msg]=category(total);
+  $("totalScore").textContent=total;
+  $("categoryLabel").textContent=hs===null?"Menunggu penilaian guru":cat;
+  $("congratsText").textContent=hs===null?"Skor sementara mencakup Babak 1 dan Babak 2. Nilai akhir dan kategori akan diperbarui setelah guru menilai jawaban Final Boss.":msg;
+  $("resultIdentity").textContent=`Nama: ${state.name}  •  Kelas: ${state.studentClass}`;
+  $("resultR1").textContent=`${state.score1} / 250`;$("resultR2").textContent=`${state.score2} / 250`;
+  $("resultR3").textContent=hs===null?"Belum dinilai":`${hs} / 500`;
+  $("answerHots1").textContent=state.hots[0]||"(Tidak ada jawaban)";
+  $("answerHots2").textContent=state.hots[1]||"(Tidak ada jawaban)";
+  $("hotsScore1").value=state.hotsScores[0]??"";$("hotsScore2").value=state.hotsScores[1]??"";
+  $("hotsScore1").disabled=false;$("hotsScore2").disabled=false;
+  $("applyTeacherScore").disabled=false;
+}
+function applyTeacherScores(){
+  const a=$("hotsScore1").value,b=$("hotsScore2").value;
+  if(a===""||b===""){toast("Isi skor untuk kedua soal HOTS.");return}
+  const x=Number(a),y=Number(b);
+  if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||x>250||y<0||y>250){toast("Skor setiap soal harus bilangan bulat 0–250.");return}
+  state.hotsScores=[x,y];renderResults();$("hotsScore1").disabled=true;$("hotsScore2").disabled=true;$("applyTeacherScore").disabled=true;
+  toast("Nilai HOTS berhasil diperbarui.");celebrate();
+}
+function celebrate(){
+  const root=$("confetti");root.innerHTML="";
+  const colors=["#526df4","#55d6e8","#42d6a4","#ffc857","#ff729f","#9b7cff"];
+  for(let i=0;i<55;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=colors[i%colors.length];p.style.animationDelay=(Math.random()*.7)+"s";p.style.transform=`rotate(${Math.random()*180}deg)`;root.appendChild(p)}
+  setTimeout(()=>root.innerHTML="",3300);
+}
+function restart(){
+  if(!confirm("Mulai permainan baru? Hasil dan jawaban pada sesi ini akan diganti."))return;
+  state=freshState();$("studentName").value="";$("studentClass").value="";showScreen("startScreen");
+}
+$("startBtn").addEventListener("click",startGame);
+$("nextBtn").addEventListener("click",nextQuestion);
+$("continueBtn").addEventListener("click",continueGame);
+$("applyTeacherScore").addEventListener("click",applyTeacherScores);
+$("printBtn").addEventListener("click",()=>window.print());
+$("restartBtn").addEventListener("click",restart);
+$("retryBtn").addEventListener("click",restart);
+$("exitBtn").addEventListener("click",()=>{if(confirm("Keluar dari permainan? Progres pada sesi ini akan berakhir.")){showScreen("startScreen")}});
+$("studentName").addEventListener("keydown",e=>{if(e.key==="Enter")$("studentClass").focus()});
+$("studentClass").addEventListener("keydown",e=>{if(e.key==="Enter")startGame()});
+</script>
+</body>
+</html>
